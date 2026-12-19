@@ -24,20 +24,39 @@ const years = Object.keys(postsByYear).sort((a, b) => parseInt(b) - parseInt(a))
 ---
 
 <Layout>
-  <PageHead slot="head" title="Blog" />
+  <PageHead slot="head" title="Posts" />
   <Breadcrumbs
     items={[
-      { label: 'Blog', href: '/blog', icon: 'hugeicons:archive' },
+      { label: 'Posts', href: '/blog', icon: 'hugeicons:archive' },
       { label: `Page ${page.currentPage}`, icon: 'hugeicons:folder-01' },
     ]}
   />
 
+  <div class="flex items-baseline justify-between gap-4">
+    <h1
+      class="font-gambarino text-3xl font-bold tracking-tight text-red-600 sm:text-4xl dark:text-red-400"
+    >
+      All Posts
+    </h1>
+    <span class="text-muted-foreground text-xs sm:text-sm">
+      {page.start + 1}–{page.end + 1} of {page.total}
+    </span>
+  </div>
+
   <div class="flex min-h-[calc(100vh-18rem)] flex-col gap-y-8">
     {
       years.map((year) => (
-        <section class="flex flex-col gap-y-4">
-          <div class="font-medium">{year}</div>
-          <ul class="flex flex-col gap-4">
+        <section class="flex flex-col gap-y-3">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-muted-foreground text-sm font-semibold uppercase tracking-wider">
+              {year}
+            </h2>
+            <span class="text-muted-foreground text-xs">
+              {postsByYear[year].length}{' '}
+              {postsByYear[year].length === 1 ? 'post' : 'posts'}
+            </span>
+          </div>
+          <ul class="flex flex-col gap-3">
             {postsByYear[year].map((post) => (
               <li>
                 <BlogCard entry={post} />

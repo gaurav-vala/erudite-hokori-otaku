@@ -1,40 +1,77 @@
 ---
-import Container from '@/components/Container.astro'
-import { Separator } from '@/components/ui/separator'
-import { SOCIAL_LINKS } from '@/consts'
+import { NAV_LINKS, SITE, SOCIAL_LINKS } from '@/consts'
+import { Image } from 'astro:assets'
+import logo from '../../public/static/logo.svg'
 import Link from './Link.astro'
 import SocialIcons from './SocialIcons.astro'
 ---
 
-<footer class="py-4">
-  <Container>
+<footer class="border-border/40 mt-10 border-t py-8">
+  <div class="mx-auto flex max-w-4xl flex-col gap-6 px-4">
     <div
-      class="flex flex-col items-center justify-center gap-y-2 sm:flex-row sm:justify-between"
+      class="flex flex-col justify-between gap-6 sm:flex-row sm:items-start"
     >
-      <div class="flex flex-col items-center gap-y-1 sm:items-start">
-        <div class="flex items-center gap-x-2">
-          <span class="text-muted-foreground text-center text-sm">
-            &copy; {new Date().getFullYear()} All rights reserved.
-          </span>
-          <Separator orientation="vertical" className="h-4" />
-          <p class="text-muted-foreground text-center text-sm">
-            Made with 🤍 by <Link
-              href="https://www.instagram.com/hokori.otaku/"
-              class="text-foreground"
-              external
-              underline>Hokori</Link
-            >!
-          </p>
-        </div>
+      <div class="flex flex-col gap-2">
         <Link
-          href="/privacy-policy"
-          class="text-muted-foreground hover:text-foreground text-xs transition-colors"
-          underline
+          href="/"
+          class="font-gambarino flex w-fit items-center gap-2 text-xl font-medium"
         >
-          Privacy Policy
+          <Image src={logo} alt="Logo" class="size-6" />
+          {SITE.title}
         </Link>
+        <p class="text-muted-foreground max-w-xs text-xs leading-relaxed">
+          A personal corner for anime, manga, books, soundtracks, and pop
+          culture.
+        </p>
       </div>
-      <SocialIcons links={SOCIAL_LINKS} />
+
+      <div class="flex flex-col gap-4 sm:items-end">
+        <nav
+          aria-label="Footer navigation"
+          class="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+        >
+          {
+            NAV_LINKS.map((item) => (
+              <Link
+                href={item.href}
+                class="text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))
+          }
+        </nav>
+        <SocialIcons links={SOCIAL_LINKS} />
+      </div>
     </div>
-  </Container>
+
+    <div
+      class="text-muted-foreground border-border/40 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs"
+    >
+      <div class="flex items-center gap-2">
+        <span>&copy; {new Date().getFullYear()} {SITE.title}</span>
+        <span
+          class="inline-block size-1 rounded-full bg-current opacity-50"
+          aria-hidden="true"
+        />
+        <span>
+          Curated by{' '}
+          <Link
+            href="https://www.instagram.com/hokori.otaku/"
+            class="text-foreground"
+            external
+            underline
+          >
+            Hokori
+          </Link>
+        </span>
+      </div>
+      <Link
+        href="/rss.xml"
+        class="hover:text-foreground transition-colors"
+      >
+        RSS Feed
+      </Link>
+    </div>
+  </div>
 </footer>

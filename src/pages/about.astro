@@ -1,36 +1,189 @@
 ---
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
+import Link from '@/components/Link.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
+import { Icon } from 'astro-icon/components'
 ---
 
 <Layout title="About" description={SITE.description}>
-  <Breadcrumbs items={[{ label: 'About', icon: 'hugeicons:information-circle' }]} />
+  <Breadcrumbs
+    items={[{ label: 'About', icon: 'hugeicons:information-circle' }]}
+  />
 
-  <section>
-    <div class="min-w-full">
-      <div class="prose prose-neutral dark:prose-invert mb-8 text-xl">
-        <h3 class="font-gambarino text-3xl">
-          🔥 Hi! I am handler of Hokori Otaku
-        </h3>
+  <section class="flex flex-col gap-8">
+    <div class="flex flex-col gap-3">
+      <h1
+        class="font-gambarino text-3xl font-bold tracking-tight text-red-600 sm:text-4xl dark:text-red-400"
+      >
+        Hey, I&rsquo;m Gaurav.
+      </h1>
+      <div
+        class="text-foreground/85 flex max-w-2xl flex-col gap-4 text-base leading-relaxed"
+      >
         <p>
-          🔩I started my Instagram page to share the things I love, Like
-          Anime, Manga, Books, Movies and More!!
+          I spend most of my free time watching anime, reading manga and books,
+          listening to soundtracks, and diving into whatever in pop culture
+          catches my eye.
         </p>
         <p>
-          🧑‍💻By profession I am a Web Developer and for my Side project I
-          thought why not just extend my Hobby, and that's how this site came
-          to be! While I am also learning a New Tech-Stack with this project I
-          am also Sharing my Instagram Content Here!!
+          <strong>Hokori Otaku</strong> started on Instagram as a way to share
+          the stories I love. I put this site together to have a proper home for
+          longer reviews, chapter breakdowns, and quick thoughts that don&rsquo;t
+          fit in a caption.
         </p>
         <p>
-          😉Hope you find something interesting somewhere here! I am always
-          finding ideas to improve this site and if you think i can add
-          something that can make the user experience more better than please
-          connect with me on my Instagram (@hokori.otaku) Instagram and I
-          would love to here from you!! Thank you for visiting my cornor of
-          the Internet!!!❤️
+          If you have a show, manga, or book recommendation, or just want to
+          talk about a recent chapter or episode, reach out on Instagram or X.
+          Always happy to chat!
         </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <h2 class="text-xl font-bold tracking-tight">Pages &amp; Channels</h2>
+
+      <div class="not-prose grid grid-cols-1 gap-3 md:grid-cols-6">
+        <!-- Main Instagram (Featured 4 cols) -->
+        <Link
+          href="https://www.instagram.com/hokoriotaku/"
+          external
+          class="group focus-visible:ring-ring relative flex flex-col justify-between gap-6 overflow-hidden rounded-xl border bg-gradient-to-br from-red-600/10 via-background to-background p-5 transition-colors duration-200 hover:border-red-600/40 focus-visible:ring-2 focus-visible:outline-none md:col-span-4 dark:from-red-500/10 dark:hover:border-red-400/40"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider">
+              <Icon name="hugeicons:instagram" class="size-4 text-red-600 dark:text-red-400" />
+              Instagram
+              <span class="inline-block size-1 rounded-full bg-current opacity-50" aria-hidden="true"></span>
+              Main Page
+            </span>
+            <Icon
+              name="hugeicons:arrow-up-right-01"
+              class="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-gambarino text-3xl font-semibold text-red-600 dark:text-red-400">
+              @hokoriotaku
+            </h3>
+            <p class="text-muted-foreground max-w-md text-sm leading-relaxed">
+              The main hub for anime, manga, and pop culture edits,
+              recommendations, and visual breakdowns.
+            </p>
+          </div>
+        </Link>
+
+        <!-- YouTube (2 cols) -->
+        <Link
+          href="https://www.youtube.com/@HokoriOtaku"
+          external
+          class="group bg-secondary/30 hover:bg-secondary/50 focus-visible:ring-ring flex flex-col justify-between gap-6 rounded-xl border p-5 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:col-span-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider">
+              <Icon name="hugeicons:youtube" class="size-4 text-red-600 dark:text-red-400" />
+              YouTube
+            </span>
+            <Icon
+              name="hugeicons:arrow-up-right-01"
+              class="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <h3 class="font-gambarino text-2xl font-semibold text-foreground group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+              @HokoriOtaku
+            </h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Anime &amp; manga Shorts, fight spotlights, and quick character
+              takes.
+            </p>
+          </div>
+        </Link>
+
+        <!-- India Instagram (2 cols) -->
+        <Link
+          href="https://www.instagram.com/hokori.otaku/"
+          external
+          class="group hover:bg-secondary/40 focus-visible:ring-ring flex flex-col justify-between gap-5 rounded-xl border p-5 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:col-span-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+              <Icon name="hugeicons:instagram" class="size-4 text-foreground" />
+              India
+            </span>
+            <Icon
+              name="hugeicons:arrow-up-right-01"
+              class="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h3 class="font-gambarino text-2xl font-semibold text-red-600 dark:text-red-400">
+              @hokori.otaku
+            </h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Curated anime and manga posts shaped for the Indian audience.
+            </p>
+          </div>
+        </Link>
+
+        <!-- Boruto Jidai (2 cols) -->
+        <Link
+          href="https://www.instagram.com/borutojidai/"
+          external
+          class="group hover:bg-secondary/40 focus-visible:ring-ring flex flex-col justify-between gap-5 rounded-xl border p-5 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:col-span-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+              <Icon name="hugeicons:instagram" class="size-4 text-foreground" />
+              Boruto
+            </span>
+            <Icon
+              name="hugeicons:arrow-up-right-01"
+              class="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h3 class="font-gambarino text-2xl font-semibold text-red-600 dark:text-red-400">
+              @borutojidai
+            </h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Dedicated to Boruto: Two Blue Vortex reviews, theories, and manga
+              moments.
+            </p>
+          </div>
+        </Link>
+
+        <!-- X (2 cols) -->
+        <Link
+          href="https://x.com/hokoriOtaku"
+          external
+          class="group hover:bg-secondary/40 focus-visible:ring-ring flex flex-col justify-between gap-5 rounded-xl border p-5 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:col-span-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-muted-foreground inline-flex items-center gap-2 text-xs font-medium">
+              <Icon name="hugeicons:new-twitter" class="size-4 text-foreground" />
+              X
+            </span>
+            <Icon
+              name="hugeicons:arrow-up-right-01"
+              class="text-muted-foreground size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <h3 class="font-gambarino text-2xl font-semibold text-red-600 dark:text-red-400">
+              @hokoriOtaku
+            </h3>
+            <p class="text-muted-foreground text-xs leading-relaxed">
+              Live chapter reactions, episode thoughts, and random pop culture
+              takes.
+            </p>
+          </div>
+        </Link>
       </div>
     </div>
   </section>

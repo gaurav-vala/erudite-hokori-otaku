@@ -14,7 +14,7 @@ const fallbackImage = new URL('/static/1200x630.png', Astro.site)
 const ogImage = post?.data?.image?.src
   ? new URL(post.data.image.src, Astro.site)
   : fallbackImage
-const author = post.data.authors ? post.data.authors.join(', ') : SITE.author
+const author = SITE.author
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const publishedDate = post.data.date?.toISOString()
 ---
@@ -52,8 +52,8 @@ const publishedDate = post.data.date?.toISOString()
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={title} />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:creator" content="@hokori_otakuu" />
-<meta name="twitter:site" content="@hokori_otakuu" />
+<meta name="twitter:creator" content="@hokoriOtaku" />
+<meta name="twitter:site" content="@hokoriOtaku" />
 
 {
   post?.data.tags &&

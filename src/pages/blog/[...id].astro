@@ -33,36 +33,72 @@ const ogImage = post?.data?.image?.src
   ? new URL(post.data.image.src, Astro.site).toString()
   : new URL('/static/1200x630.png', Astro.site).toString()
 
+const wordCount = (post.body ?? '')
+  .replace(/<[^>]+>/g, '')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length
+const readMinutes = Math.max(1, Math.round(wordCount / 200))
+
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.data.title,
-  description: post.data.description,
-  image: ogImage,
-  datePublished: post.data.date?.toISOString(),
-  dateModified: post.data.date?.toISOString(),
-  author: authors.map((a) => ({
-    '@type': 'Person',
-    name: a.name,
-    url: a.isRegistered
-      ? new URL(`/authors/${a.id}`, Astro.site).toString()
-      : undefined,
-  })),
-  publisher: {
-    '@type': 'Organization',
-    name: 'Hokori Otaku',
-    url: Astro.site,
-    logo: {
-      '@type': 'ImageObject',
-      url: new URL('/favicon-96x96.png', Astro.site).toString(),
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      image: ogImage,
+      datePublished: post.data.date?.toISOString(),
+      dateModified: post.data.date?.toISOString(),
+      wordCount,
+      timeRequired: `PT${readMinutes}M`,
+      articleSection: post.data.tags?.[0] ?? 'Anime & Manga',
+      inLanguage: 'en-US',
+      isAccessibleForFree: true,
+      author: authors.map((a) => ({
+        '@type': 'Person',
+        name: a.name,
+        url: a.isRegistered
+          ? new URL(`/authors/${a.id}`, Astro.site).toString()
+          : undefined,
+      })),
+      publisher: {
+        '@type': 'Person',
+        name: 'Gaurav',
+        alternateName: 'Hokori Otaku',
+        url: Astro.site,
+      },
+      url: canonicalURL,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalURL,
+      },
+      keywords: post.data.tags?.join(', '),
     },
-  },
-  url: canonicalURL,
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': canonicalURL,
-  },
-  keywords: post.data.tags?.join(', '),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: new URL('/', Astro.site).toString(),
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Posts',
+          item: new URL('/blog', Astro.site).toString(),
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: post.data.title,
+          item: canonicalURL,
+        },
+      ],
+    },
+  ],
 })
 ---
 
@@ -70,36 +106,25 @@ const jsonLd = JSON.stringify({
   <PostHead slot="head" post={post} />
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
   <section
-    class="grid grid-cols-[minmax(0px,1fr)_min(calc(var(--breakpoint-md)-2rem),100%)_minmax(0px,1fr)] gap-y-6"
+    class="grid grid-cols-[minmax(0px,1fr)_min(calc(var(--breakpoint-md)-2rem),100%)_minmax(0px,1fr)] gap-y-4"
   >
     <div class="col-start-2">
       <Breadcrumbs
         items={[
-          { href: '/blog', label: 'Blog', icon: 'hugeicons:archive' },
+          { href: '/blog', label: 'Posts', icon: 'hugeicons:archive' },
           { label: post.data.title, icon: 'hugeicons:file-01' },
         ]}
       />
     </div>
-    {
-      post.data.image && (
-        <Image
-          src={post.data.image}
-          alt={post.data.title}
-          width={1200}
-          height={630}
-          class="col-span-full mx-auto w-full max-w-5xl object-cover"
-        />
-      )
-    }
-    <section class="col-start-2 flex flex-col gap-y-6 text-center">
-      <div class="flex flex-col gap-2.5">
+    <section class="col-start-2 flex flex-col gap-y-3 text-center">
+      <div class="flex flex-col gap-2">
         <h1
-          class="font-gambarino mb-2 text-4xl leading-none font-bold tracking-tight text-pretty text-red-500 md:text-5xl"
+          class="font-gambarino text-3xl leading-tight font-bold tracking-tight text-pretty text-red-600 dark:text-red-400 md:text-4xl"
         >
           {post.data.title}
         </h1>
         <div
-          class="text-muted-foreground mb-4 flex flex-wrap items-center justify-center gap-2 text-sm"
+          class="text-muted-foreground flex flex-wrap items-center justify-center gap-2 text-sm"
         >
           {
             authors.length > 0 && (
@@ -128,20 +153,26 @@ const jsonLd = JSON.stringify({
                     </div>
                   ))}
                 </div>
-                <Separator orientation="vertical" className="h-4!" />
+                <span
+                  class="inline-block size-1 rounded-full bg-current opacity-50"
+                  aria-hidden="true"
+                />
               </>
             )
           }
           <div class="flex items-center gap-2">
             <span>{formatDate(post.data.date)}</span>
-            <Separator orientation="vertical" className="h-4!" />
-            <span>{readingTime(post.body!)}</span>
+            <span
+              class="inline-block size-1 rounded-full bg-current opacity-50"
+              aria-hidden="true"
+            />
+            <span>{readingTime(post.body ?? '')}</span>
           </div>
         </div>
-        <div class="flex flex-wrap justify-center gap-2">
-          {
-            post.data.tags && post.data.tags.length > 0 ? (
-              post.data.tags.map((tag) => (
+        {
+          post.data.tags && post.data.tags.length > 0 && (
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              {post.data.tags.map((tag) => (
                 <a
                   href={`/tags/${tag}`}
                   class={badgeVariants({ variant: 'secondary' })}
@@ -149,18 +180,26 @@ const jsonLd = JSON.stringify({
                   <Icon name="hugeicons:hash" class="size-3" />
                   {tag}
                 </a>
-              ))
-            ) : (
-              <span class="text-muted-foreground text-sm">
-                No tags available
-              </span>
-            )
-          }
-        </div>
+              ))}
+            </div>
+          )
+        }
       </div>
-
-      <PostNavigation prevPost={prev} nextPost={next} />
     </section>
+
+    {
+      post.data.image && (
+        <div class="col-start-2 overflow-hidden rounded-xl border">
+          <Image
+            src={post.data.image}
+            alt={post.data.title}
+            width={1200}
+            height={630}
+            class="h-56 w-full object-cover sm:h-72 md:h-80"
+          />
+        </div>
+      )
+    }
 
     {headings.length > 0 && <TableOfContents headings={headings} />}
 
@@ -186,16 +225,17 @@ const jsonLd = JSON.stringify({
   </Button>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
-      const scrollToTopButton = document.getElementById('scroll-to-top')
-      const footer = document.querySelector('footer')
+    const scrollToTopButton = document.getElementById('scroll-to-top')
+    const footer = document.querySelector('footer')
 
-      if (scrollToTopButton && footer) {
-        const onScrollClick = () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-        }
+    if (scrollToTopButton && footer) {
+      scrollToTopButton.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      })
 
-        const onScroll = () => {
+      window.addEventListener(
+        'scroll',
+        () => {
           const footerRect = footer.getBoundingClientRect()
           const isFooterVisible = footerRect.top <= window.innerHeight
 
@@ -203,20 +243,9 @@ const jsonLd = JSON.stringify({
             'hidden',
             window.scrollY <= 300 || isFooterVisible,
           )
-        }
-
-        scrollToTopButton.addEventListener('click', onScrollClick)
-        window.addEventListener('scroll', onScroll, { passive: true })
-
-        document.addEventListener(
-          'astro:before-swap',
-          () => {
-            scrollToTopButton.removeEventListener('click', onScrollClick)
-            window.removeEventListener('scroll', onScroll)
-          },
-          { once: true },
-        )
-      }
-    })
+        },
+        { passive: true },
+      )
+    }
   </script>
 </Layout>

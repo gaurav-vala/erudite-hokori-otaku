@@ -1,0 +1,29 @@
+---
+interface Props {
+  url: string
+  title?: string
+}
+
+const { url, title = 'Instagram reel' } = Astro.props
+
+const getEmbedUrl = (rawUrl: string) => {
+  const match = rawUrl.match(/instagram\.com\/(p|reel)\/([^/?#]+)/i)
+  if (!match) return rawUrl
+  const [, kind, code] = match
+  return `https://www.instagram.com/${kind}/${code}/embed`
+}
+
+const embedUrl = getEmbedUrl(url)
+---
+
+<div
+  class="bg-background relative aspect-4/5 w-full overflow-hidden rounded-xl border"
+>
+  <iframe
+    src={embedUrl}
+    title={title}
+    class="-mt-[54px] h-[calc(100%+164px)] w-full border-0"
+    loading="lazy"
+    allowtransparency="true"
+    scrolling="no"></iframe>
+</div>

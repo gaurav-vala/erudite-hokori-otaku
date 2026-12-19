@@ -13,9 +13,10 @@ interface Props {
   description?: string
   image?: string
   isWide?: boolean
+  noindex?: boolean
 }
 
-const { title, description, image, isWide = false } = Astro.props
+const { title, description, image, isWide = false, noindex = false } = Astro.props
 const hasHeadSlot = Astro.slots.has('head')
 ---
 
@@ -26,6 +27,7 @@ const hasHeadSlot = Astro.slots.has('head')
     description={description}
     image={image}
     hasHeadSlot={hasHeadSlot}
+    noindex={noindex}
   >
     <slot name="head" />
   </Head>

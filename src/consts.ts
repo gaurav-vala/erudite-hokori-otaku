@@ -14,25 +14,29 @@ export const SITE: Site = {
 export const NAV_LINKS: SocialLink[] = [
   {
     href: '/blog',
-    label: 'blog',
+    label: 'Posts',
   },
   {
-    href: '/authors',
-    label: 'authors',
+    href: '/tags/anime',
+    label: 'Anime',
   },
   {
-    href: '/about',
-    label: 'about',
+    href: '/tags/manga',
+    label: 'Manga',
   },
   {
     href: '/tags',
-    label: 'tags',
+    label: 'Topics',
+  },
+  {
+    href: '/about',
+    label: 'About',
   },
 ]
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    href: 'https://x.com/hokori_otakuu',
+    href: 'https://x.com/hokoriOtaku',
     label: 'Twitter',
   },
   {
@@ -53,3 +57,10 @@ export const ICON_MAP: IconMap = {
   Email: 'hugeicons:mail-01',
   RSS: 'hugeicons:rss',
 }
+
+export const INSTAGRAM_REELS: string[] = [
+  'https://www.instagram.com/p/Df6pEmuI_Vl/',
+  'https://www.instagram.com/p/DdrEXxwhlKg/',
+  'https://www.instagram.com/p/DZ9Cw3KsL9_/',
+  'https://www.instagram.com/p/DZFqr7Bo7ER/',
+]

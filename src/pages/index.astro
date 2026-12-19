@@ -1,41 +1,95 @@
 ---
-import BlogCard from '@/components/BlogCard.astro'
 import BlogCard1 from '@/components/BlogCard1.astro'
+import InstagramEmbed from '@/components/InstagramEmbed.astro'
 import Link from '@/components/Link.astro'
 import { badgeVariants } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
-import { SITE } from '@/consts'
+import { INSTAGRAM_REELS, SITE, SOCIAL_LINKS } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
+import { getAllPosts, getSortedTags } from '@/lib/data-utils'
+import { cn, formatDate, readingTime } from '@/lib/utils'
 import { Icon } from 'astro-icon/components'
-import { getCollection } from 'astro:content'
+import { Image } from 'astro:assets'
 
-const blog = (await getCollection('blog'))
-  .filter((post: any) => !post.data.draft)
-  .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.featuredPostCount)
+const allPosts = await getAllPosts()
+const articles = allPosts.filter((post) => post.data.format !== 'quick')
 
-const allPosts = (await getCollection('blog'))
-  .filter((post: any) => !post.data.draft)
-  .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())
+// Hero Cover Story: latest varied visual feature (with cover image)
+const heroPost =
+  articles.find(
+    (post) => post.data.image && !post.data.tags?.includes('boruto'),
+  ) ??
+  articles.find((post) => post.data.image) ??
+  articles[0]
 
-const tagCounts = allPosts.reduce((acc: any, post: any) => {
-  post.data.tags?.forEach((tag: any) => {
-    acc.set(tag, (acc.get(tag) || 0) + 1)
-  })
-  return acc
-}, new Map())
+// Hero Wire (3 varied stories alongside/below cover: latest overall + 2 other varied)
+const latestOverall = articles.find((post) => post.id !== heroPost?.id)
+const otherVaried = articles.filter(
+  (post) =>
+    post.id !== heroPost?.id &&
+    post.id !== latestOverall?.id &&
+    !post.data.tags?.includes('boruto'),
+)
+const heroWire = [
+  ...(latestOverall ? [latestOverall] : []),
+  ...otherVaried.slice(0, 2),
+]
 
-const tags = [...tagCounts.keys()].sort((a, b) => {
-  const countDiff = tagCounts.get(b)! - tagCounts.get(a)!
-  return countDiff !== 0 ? countDiff : a.localeCompare(b)
+const animePosts = articles
+  .filter(
+    (post) => post.id !== heroPost?.id && post.data.tags?.includes('anime'),
+  )
+  .slice(0, 4)
+
+const borutoPosts = articles
+  .filter((post) => post.data.tags?.includes('boruto'))
+  .slice(0, 4)
+
+const explicitQuickTakes = allPosts.filter(
+  (post) => post.data.format === 'quick',
+)
+const quickTakes = (
+  explicitQuickTakes.length > 0
+    ? explicitQuickTakes
+    : allPosts.filter(
+        (post) =>
+          !post.data.tags?.includes('boruto') &&
+          (post.data.tags?.includes('thoughts') ||
+            post.data.tags?.includes('opinion') ||
+            post.data.tags?.includes('analysis')),
+      )
+).slice(0, 3)
+
+const sortedTags = (await getSortedTags()).slice(0, 12)
+
+const homeJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.href}/#website`,
+      url: SITE.href,
+      name: SITE.title,
+      description: SITE.description,
+      inLanguage: SITE.locale,
+      publisher: { '@id': `${SITE.href}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.href}/#person`,
+      name: SITE.author,
+      alternateName: SITE.title,
+      url: `${SITE.href}/about`,
+      sameAs: [
+        'https://www.instagram.com/hokoriotaku/',
+        'https://www.instagram.com/hokori.otaku/',
+        'https://www.instagram.com/borutojidai/',
+        'https://www.youtube.com/@HokoriOtaku',
+        'https://x.com/hokoriOtaku',
+      ],
+    },
+  ],
 })
-
-const mangaPosts = allPosts
-  .filter((post: any) => post.data.tags?.includes('manga'))
-  .slice(0, 4)
-const animePosts = allPosts
-  .filter((post: any) => post.data.tags?.includes('anime'))
-  .slice(0, 4)
 ---
 
 <Layout
@@ -43,97 +97,372 @@ const animePosts = allPosts
   description={SITE.description}
   image="/static/1200x630.png"
 >
-  <section class="mb-4">
-    <div>
+  <script slot="head" type="application/ld+json" set:html={homeJsonLd} />
+  <!-- Intro + Featured -->
+  <section aria-labelledby="masthead-title" class="flex flex-col gap-6 pt-2">
+    <!-- Personal Intro (no redundant site title) -->
+    <div class="flex flex-col gap-2 border-b pb-5">
       <h1
-        class="font-gambarino text-5xl font-bold tracking-tighter text-red-500"
+        id="masthead-title"
+        class="font-gambarino text-3xl leading-tight font-bold tracking-tight text-foreground sm:text-5xl"
       >
-        Hokori Otaku Collections
+        What I&rsquo;m watching, reading, and <span class="text-red-600 dark:text-red-400">obsessing over.</span>
       </h1>
-      <p class="leading-tight mt-2 text-xl tracking-tight">
-        Welcome to my world. I’m passionate about anime, manga, movies, music,
-        and books. I love all kinds of pop culture and share my interests on
-        Instagram. Join me if you’re interested!
+      <p class="text-muted-foreground max-w-2xl text-sm leading-relaxed sm:text-base">
+        A personal corner for anime, manga, books, movies, soundtracks, and
+        whatever else in pop culture I can&rsquo;t stop thinking about.
       </p>
     </div>
+
+    <!-- Cover Story Feature -->
+    {
+      heroPost && (
+        <article>
+          <Link
+            href={`/blog/${heroPost.id}`}
+            class="group hover:bg-secondary/40 focus-visible:ring-ring grid grid-cols-1 overflow-hidden rounded-xl border transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none md:grid-cols-12"
+          >
+            {heroPost.data.image && (
+              <div class="overflow-hidden md:col-span-7">
+                <Image
+                  src={heroPost.data.image}
+                  alt={heroPost.data.title}
+                  width={1200}
+                  height={630}
+                  class="aspect-video h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
+            )}
+
+            <div
+              class={cn(
+                'flex flex-col justify-between gap-4 p-5 sm:p-6',
+                heroPost.data.image ? 'md:col-span-5' : 'md:col-span-12',
+              )}
+            >
+              <div class="flex flex-col gap-3">
+                <span class="text-xs font-semibold uppercase tracking-widest text-red-600 dark:text-red-400">
+                  Cover Story
+                </span>
+                <h2 class="font-gambarino text-3xl leading-tight font-semibold text-foreground group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors sm:text-4xl">
+                  {heroPost.data.title}
+                </h2>
+                <p class="text-muted-foreground line-clamp-3 text-sm leading-relaxed">
+                  {heroPost.data.description}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 border-t pt-3 text-xs">
+                <div class="text-muted-foreground flex items-center gap-2">
+                  <span>{formatDate(heroPost.data.date)}</span>
+                  <span
+                    class="inline-block size-1 rounded-full bg-current opacity-50"
+                    aria-hidden="true"
+                  />
+                  <span>{readingTime(heroPost.body ?? '')}</span>
+                </div>
+                <span class="inline-flex items-center gap-1 font-medium text-foreground">
+                  Read
+                  <Icon
+                    name="hugeicons:arrow-right-01"
+                    class="size-3.5 transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </article>
+      )
+    }
+
+    <!-- 3-Column Hero Wire -->
+    {
+      heroWire.length > 0 && (
+        <div class="grid grid-cols-1 gap-4 border-b pb-6 sm:grid-cols-3">
+          {heroWire.map((post) => (
+            <article>
+              <Link
+                href={`/blog/${post.id}`}
+                class="group hover:bg-secondary/40 focus-visible:ring-ring flex h-full flex-col justify-between gap-2 rounded-xl border p-4 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <div class="flex flex-col gap-1.5">
+                  <div class="text-muted-foreground flex items-center gap-2 text-xs">
+                    <span class="font-medium uppercase tracking-wider text-red-600 dark:text-red-400">
+                      {post.data.tags?.[0] ?? 'Article'}
+                    </span>
+                    <span
+                      class="inline-block size-1 rounded-full bg-current opacity-50"
+                      aria-hidden="true"
+                    />
+                    <span>{readingTime(post.body ?? '')}</span>
+                  </div>
+                  <h3 class="font-gambarino text-xl leading-snug font-semibold text-foreground group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-muted-foreground line-clamp-2 text-xs leading-relaxed">
+                    {post.data.description}
+                  </p>
+                </div>
+                <span class="text-muted-foreground text-xs">
+                  {formatDate(post.data.date)}
+                </span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )
+    }
   </section>
-  <section class="flex flex-col gap-y-4">
-    <h2 class="border-b pb-2 text-2xl font-bold">Latest posts</h2>
-    <ul class="not-prose flex flex-col gap-y-4">
-      {
-        blog.map((post: any) => (
-          <li>
-            <BlogCard entry={post} />
-          </li>
-        ))
-      }
-    </ul>
-    <div class="flex justify-center">
+
+  <!-- Anime Spotlights -->
+  <section aria-labelledby="anime-heading" class="flex flex-col gap-y-4">
+    <div class="flex items-center justify-between border-b pb-2">
+      <div>
+        <h2 id="anime-heading" class="text-xl font-bold tracking-tight">
+          Anime Spotlights
+        </h2>
+        <p class="text-muted-foreground text-xs">
+          Series impressions, studio deep-dives, and seasonals
+        </p>
+      </div>
       <Link
-        href="/blog"
-        class={buttonVariants({ variant: 'ghost' }) + ' group'}
+        href="/tags/anime"
+        class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
       >
-        See all posts <span
-          class="ml-1.5 transition-transform group-hover:translate-x-1"
-          >&rarr;</span
-        >
+        See All
+        <Icon name="hugeicons:arrow-right-01" class="size-4" />
       </Link>
     </div>
-  </section>
-  <section class="flex flex-col gap-y-4">
-    <div class="flex items-center justify-between border-b pb-2">
-      <h2 class="text-2xl font-bold uppercase">Anime Posts</h2>
-      <a class="flex items-center hover:underline" href="/tags/anime"
-        >See All <Icon name="hugeicons:arrow-right-01" class="size-4.5" /></a
-      >
-    </div>
+
     {
       animePosts.length > 0 ? (
-        <ul class="not-prose flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth">
+        <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
           {animePosts.map((post) => (
-            <li class="w-[min(80%,300px)] shrink-0 snap-start">
+            <li>
               <BlogCard1 entry={post} />
             </li>
           ))}
         </ul>
       ) : (
-        <p>No posts available in anime tag yet.</p>
+        <p class="text-muted-foreground text-sm">
+          No posts available in anime tag yet.
+        </p>
       )
     }
   </section>
-  <section class="flex flex-col gap-y-4">
+
+  <!-- Quick Takes & Short Reads -->
+  {
+    quickTakes.length > 0 && (
+      <section aria-labelledby="quick-takes-heading" class="flex flex-col gap-y-4">
+        <div class="flex items-center justify-between border-b pb-2">
+          <div>
+            <h2
+              id="quick-takes-heading"
+              class="text-xl font-bold tracking-tight"
+            >
+              Thoughts &amp; Quick Takes
+            </h2>
+            <p class="text-muted-foreground text-xs">
+              Short-form reactions, opinions, and bite-sized reviews
+            </p>
+          </div>
+          <Link
+            href="/tags/thoughts"
+            class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+          >
+            More Thoughts
+            <Icon name="hugeicons:arrow-right-01" class="size-4" />
+          </Link>
+        </div>
+
+        <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {quickTakes.map((post) => (
+            <li>
+              <Link
+                href={`/blog/${post.id}`}
+                class="hover:bg-secondary/50 focus-visible:ring-ring flex h-full flex-col justify-between gap-3 rounded-xl border p-4 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <div class="flex flex-col gap-2">
+                  <div class="text-muted-foreground flex items-center gap-2 text-xs">
+                    <span>{formatDate(post.data.date)}</span>
+                    <span
+                      class="inline-block size-1 rounded-full bg-current opacity-50"
+                      aria-hidden="true"
+                    />
+                    <span>{readingTime(post.body ?? '')}</span>
+                  </div>
+                  <h3 class="font-gambarino text-xl leading-snug font-semibold text-red-600 dark:text-red-400">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-muted-foreground line-clamp-3 text-xs leading-relaxed">
+                    {post.data.description}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- Boruto: Two Blue Vortex (Dedicated Series Section) -->
+  {
+    borutoPosts.length > 0 && (
+      <section aria-labelledby="boruto-heading" class="flex flex-col gap-y-4">
+        <div class="flex items-center justify-between border-b pb-2">
+          <div>
+            <h2 id="boruto-heading" class="text-xl font-bold tracking-tight">
+              Boruto: Two Blue Vortex
+            </h2>
+            <p class="text-muted-foreground text-xs">
+              Latest monthly manga chapter reviews
+            </p>
+          </div>
+          <Link
+            href="/tags/boruto"
+            class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+          >
+            All Chapters
+            <Icon name="hugeicons:arrow-right-01" class="size-4" />
+          </Link>
+        </div>
+
+        <ul class="not-prose grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {borutoPosts.map((post) => (
+            <li>
+              <Link
+                href={`/blog/${post.id}`}
+                class="hover:bg-secondary/50 focus-visible:ring-ring flex h-full flex-col justify-between gap-2 rounded-xl border p-4 transition-colors duration-200 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <div class="flex flex-col gap-1.5">
+                  <div class="text-muted-foreground flex items-center gap-2 text-xs">
+                    <span>{formatDate(post.data.date)}</span>
+                    <span
+                      class="inline-block size-1 rounded-full bg-current opacity-50"
+                      aria-hidden="true"
+                    />
+                    <span>{readingTime(post.body ?? '')}</span>
+                  </div>
+                  <h3 class="font-gambarino text-2xl leading-snug font-semibold text-red-600 dark:text-red-400">
+                    {post.data.title}
+                  </h3>
+                  <p class="text-muted-foreground line-clamp-2 text-sm">
+                    {post.data.description}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- On Instagram (@hokori.otaku) -->
+  {
+    INSTAGRAM_REELS.length > 0 && (
+      <section aria-labelledby="instagram-heading" class="flex flex-col gap-y-4">
+        <div class="flex items-center justify-between border-b pb-2">
+          <div>
+            <h2 id="instagram-heading" class="text-xl font-bold tracking-tight">
+              On Instagram
+            </h2>
+            <p class="text-muted-foreground text-xs">
+              Reels &amp; visual edits from @hokori.otaku
+            </p>
+          </div>
+          <Link
+            href="https://www.instagram.com/hokori.otaku/"
+            external
+            class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+          >
+            <Icon name="hugeicons:instagram" class="size-4" />
+            @hokori.otaku
+            <Icon name="hugeicons:arrow-right-01" class="size-4" />
+          </Link>
+        </div>
+
+        <ul class="not-prose grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {INSTAGRAM_REELS.map((url, index) => (
+            <li>
+              <InstagramEmbed
+                url={url}
+                title={`Hokori Otaku Instagram reel ${index + 1}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- Explore by Topic -->
+  <section aria-labelledby="topics-heading" class="flex flex-col gap-y-4">
     <div class="flex items-center justify-between border-b pb-2">
-      <h2 class="text-2xl font-bold uppercase">Manga Posts</h2>
-      <a class="flex items-center hover:underline" href="/tags/manga">
-        See All <Icon name="hugeicons:arrow-right-01" class="size-4.5" />
-      </a>
+      <h2 id="topics-heading" class="text-xl font-bold tracking-tight">
+        Explore by Topic
+      </h2>
+      <Link
+        href="/tags"
+        class="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm transition-colors"
+      >
+        All Tags
+        <Icon name="hugeicons:arrow-right-01" class="size-4" />
+      </Link>
     </div>
-    {
-      mangaPosts.length > 0 ? (
-        <ul class="not-prose flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth">
-          {mangaPosts.map((post: any) => (
-            <li class="w-[min(80%,300px)] shrink-0 snap-start">
-              <BlogCard1 entry={post} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p>No posts available in manga tag yet.</p>
-      )
-    }
-  </section>
-  <section class="flex flex-col gap-y-4">
-    <h2 class="text-2xl font-bold">Posts by Tags</h2>
+
     <div class="flex flex-wrap gap-2">
       {
-        tags.map((tag) => (
-          <a
+        sortedTags.map(({ tag, count }) => (
+          <Link
             href={`/tags/${tag}`}
+            aria-label={`${tag} (${count} posts)`}
             class={badgeVariants({ variant: 'secondary' })}
           >
             <Icon name="hugeicons:hash" class="size-3 -translate-x-0.5" />
-            {tag}
-          </a>
+            <span>{tag}</span>
+            <span class="text-muted-foreground ml-1.5">({count})</span>
+          </Link>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Follow & Subscribe Callout -->
+  <section
+    aria-labelledby="follow-heading"
+    class="bg-secondary/40 flex flex-col justify-between gap-4 rounded-xl border p-5 sm:flex-row sm:items-center"
+  >
+    <div class="flex flex-col gap-1">
+      <h2 id="follow-heading" class="font-gambarino text-2xl font-semibold">
+        Stay in the loop
+      </h2>
+      <p class="text-muted-foreground text-sm">
+        Follow along for new reviews, anime impressions, and quick takes.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      {
+        SOCIAL_LINKS.map((link) => (
+          <Link
+            href={link.href}
+            external={link.href.startsWith('http')}
+            class={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
+          >
+            <Icon
+              name={
+                link.label === 'Twitter'
+                  ? 'hugeicons:new-twitter'
+                  : link.label === 'Instagram'
+                    ? 'hugeicons:instagram'
+                    : 'hugeicons:rss'
+              }
+              class="size-4"
+            />
+            {link.label}
+          </Link>
         ))
       }
     </div>

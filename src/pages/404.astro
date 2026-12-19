@@ -7,7 +7,7 @@ import Layout from '@/layouts/Layout.astro'
 import { cn } from '@/lib/utils'
 ---
 
-<Layout title="404" description={SITE.description}>
+<Layout title="404" description={SITE.description} noindex>
   <Breadcrumbs items={[{ label: '???', icon: 'hugeicons:help-circle' }]} />
 
   <section

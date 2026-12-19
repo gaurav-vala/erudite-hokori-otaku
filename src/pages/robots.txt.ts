@@ -1,13 +1,19 @@
 import type { APIRoute } from 'astro'
 
-const getRobotsTxt = (sitemapURL: URL) => `
-User-agent: *
+const getRobotsTxt = (sitemapURL: URL, llmsURL: URL) => `User-agent: *
 Allow: /
 
 Sitemap: ${sitemapURL.href}
+# AI Search & LLM Index
+LLMs: ${llmsURL.href}
 `
 
 export const GET: APIRoute = ({ site }) => {
   const sitemapURL = new URL('sitemap-index.xml', site)
-  return new Response(getRobotsTxt(sitemapURL))
+  const llmsURL = new URL('llms.txt', site)
+  return new Response(getRobotsTxt(sitemapURL, llmsURL), {
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+    },
+  })
 }
