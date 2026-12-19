@@ -22,7 +22,7 @@ const { author } = Astro.props
 const allPosts = await getCollection('blog')
 const authorPosts = allPosts
   .filter((post) => {
-    return post.data.authors && post.data.authors.includes(author.id)
+    return !post.data.draft && post.data.authors && post.data.authors.includes(author.id)
   })
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 ---
@@ -33,8 +33,8 @@ const authorPosts = allPosts
 >
   <Breadcrumbs
     items={[
-      { href: '/authors', label: 'Authors', icon: 'lucide:users' },
-      { label: author.data.name, icon: 'lucide:user' },
+      { href: '/authors', label: 'Authors', icon: 'hugeicons:user-group' },
+      { label: author.data.name, icon: 'hugeicons:user' },
     ]}
   />
 
@@ -43,7 +43,7 @@ const authorPosts = allPosts
   </section>
   <section class="flex flex-col gap-y-4">
     <h2 class="text-2xl font-semibold">
-      Posts by <span class="font-instrument">{author.data.name}</span>
+      Posts by <span class="font-gambarino">{author.data.name}</span>
     </h2>
     {
       authorPosts.length > 0 ? (

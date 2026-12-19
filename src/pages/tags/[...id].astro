@@ -15,7 +15,9 @@ type Props = {
 const { tag, posts } = Astro.props
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog')
+  const posts = (await getCollection('blog'))
+    .filter((post) => !post.data.draft)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   const tags = posts.flatMap((post) => post.data.tags || [])
   const uniqueTags = Array.from(
     new Set(tags.filter((tag): tag is string => typeof tag === 'string'))
@@ -37,16 +39,16 @@ export async function getStaticPaths() {
 >
   <Breadcrumbs
     items={[
-      { href: '/tags', label: 'Tags', icon: 'lucide:tags' },
-      { label: tag, icon: 'lucide:tag' },
+      { href: '/tags', label: 'Tags', icon: 'hugeicons:tags' },
+      { label: tag, icon: 'hugeicons:tag-01' },
     ]}
   />
   <div class="flex flex-wrap items-center gap-2">
-    <h1 class="font-instument text-3xl font-semibold">Posts tagged with</h1>
+    <h1 class="font-gambarino text-3xl font-semibold">Posts tagged with</h1>
     <span
       class="bg-secondary flex items-center gap-x-1 rounded-full px-4 py-2 font-semibold"
     >
-      <Icon name="lucide:hash" class="size-6 -translate-x-0.5" />{tag}
+      <Icon name="hugeicons:hash" class="size-6 -translate-x-0.5" />{tag}
     </span>
   </div>
   <div class="flex flex-col gap-y-4">

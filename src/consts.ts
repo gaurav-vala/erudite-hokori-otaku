@@ -46,10 +46,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ]
 
 export const ICON_MAP: IconMap = {
-  Website: 'lucide:globe',
-  GitHub: 'lucide:github',
-  LinkedIn: 'lucide:linkedin',
-  Twitter: 'lucide:twitter',
-  Email: 'lucide:mail',
-  RSS: 'lucide:rss',
+  Website: 'hugeicons:globe-02',
+  GitHub: 'hugeicons:github',
+  LinkedIn: 'hugeicons:linkedin-01',
+  Twitter: 'hugeicons:new-twitter',
+  Email: 'hugeicons:mail-01',
+  RSS: 'hugeicons:rss',
 }

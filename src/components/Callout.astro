@@ -7,122 +7,122 @@ const calloutConfig = {
   note: {
     style: 'border-blue-500 dark:bg-blue-950/5',
     textColor: 'text-blue-700 dark:text-blue-300',
-    icon: 'lucide:info',
+    icon: 'hugeicons:information-circle',
   },
   tip: {
     style: 'border-green-500 dark:bg-green-950/5',
     textColor: 'text-green-700 dark:text-green-300',
-    icon: 'lucide:lightbulb',
+    icon: 'hugeicons:bulb',
   },
   warning: {
     style: 'border-amber-500 dark:bg-amber-950/5',
     textColor: 'text-amber-700 dark:text-amber-300',
-    icon: 'lucide:alert-triangle',
+    icon: 'hugeicons:alert-02',
   },
   danger: {
     style: 'border-red-500 dark:bg-red-950/5',
     textColor: 'text-red-700 dark:text-red-300',
-    icon: 'lucide:shield-alert',
+    icon: 'hugeicons:shield-01',
   },
   important: {
     style: 'border-purple-500 dark:bg-purple-950/5',
     textColor: 'text-purple-700 dark:text-purple-300',
-    icon: 'lucide:message-square-warning',
+    icon: 'hugeicons:alert-square',
   },
   definition: {
     style: 'border-teal-600 dark:bg-teal-950/10',
     textColor: 'text-teal-700 dark:text-teal-400',
-    icon: 'lucide:book-open',
+    icon: 'hugeicons:book-open-01',
   },
   axiom: {
     style: 'border-teal-500 dark:bg-teal-950/10',
     textColor: 'text-teal-600 dark:text-teal-300',
-    icon: 'lucide:anchor',
+    icon: 'hugeicons:anchor',
   },
   notation: {
     style: 'border-teal-300 dark:bg-teal-950/10',
     textColor: 'text-teal-500 dark:text-teal-200',
-    icon: 'lucide:pen-tool',
+    icon: 'hugeicons:pen-tool-01',
   },
   theorem: {
     style: 'border-indigo-500 dark:bg-indigo-950/10',
     textColor: 'text-indigo-700 dark:text-indigo-400',
-    icon: 'lucide:check-circle',
+    icon: 'hugeicons:checkmark-circle-01',
   },
   lemma: {
     style: 'border-indigo-400 dark:bg-indigo-950/10',
     textColor: 'text-indigo-600 dark:text-indigo-300',
-    icon: 'lucide:puzzle',
+    icon: 'hugeicons:puzzle',
   },
   corollary: {
     style: 'border-indigo-300 dark:bg-indigo-950/10',
     textColor: 'text-indigo-500 dark:text-indigo-200',
-    icon: 'lucide:git-branch',
+    icon: 'hugeicons:git-branch',
   },
   proposition: {
     style: 'border-indigo-300 dark:bg-indigo-950/10',
     textColor: 'text-indigo-500 dark:text-indigo-200',
-    icon: 'lucide:file-text',
+    icon: 'hugeicons:file-01',
   },
   conjecture: {
     style: 'border-fuchsia-500 dark:bg-fuchsia-950/10',
     textColor: 'text-fuchsia-700 dark:text-fuchsia-300',
-    icon: 'lucide:help-circle',
+    icon: 'hugeicons:help-circle',
   },
   proof: {
     style: 'border-amber-500 dark:bg-amber-950/10',
     textColor: 'text-amber-700 dark:text-amber-300',
-    icon: 'lucide:check-square',
+    icon: 'hugeicons:checkmark-square-02',
   },
   remark: {
     style: 'border-sky-300 dark:bg-sky-950/10',
     textColor: 'text-sky-500 dark:text-sky-200',
-    icon: 'lucide:message-circle',
+    icon: 'hugeicons:message-01',
   },
   intuition: {
     style: 'border-sky-300 dark:bg-sky-950/10',
     textColor: 'text-sky-500 dark:text-sky-200',
-    icon: 'lucide:lightbulb',
+    icon: 'hugeicons:bulb',
   },
   recall: {
     style: 'border-sky-300 dark:bg-sky-950/10',
     textColor: 'text-sky-500 dark:text-sky-200',
-    icon: 'lucide:rotate-ccw',
+    icon: 'hugeicons:rotate-left-01',
   },
   example: {
     style: 'border-sky-500 dark:bg-sky-950/10',
     textColor: 'text-sky-600 dark:text-sky-300',
-    icon: 'lucide:code',
+    icon: 'hugeicons:code',
   },
   explanation: {
     style: 'border-sky-500 dark:bg-sky-950/10',
     textColor: 'text-sky-600 dark:text-sky-300',
-    icon: 'lucide:help-circle',
+    icon: 'hugeicons:help-circle',
   },
   exercise: {
     style: 'border-pink-600 dark:bg-pink-950/5',
     textColor: 'text-pink-700 dark:text-pink-300',
-    icon: 'lucide:dumbbell',
+    icon: 'hugeicons:dumbbell-01',
   },
   problem: {
     style: 'border-pink-600 dark:bg-pink-950/5',
     textColor: 'text-pink-700 dark:text-pink-300',
-    icon: 'lucide:alert-circle',
+    icon: 'hugeicons:alert-circle',
   },
   answer: {
     style: 'border-pink-300 dark:bg-pink-950/5',
     textColor: 'text-pink-500 dark:text-pink-200',
-    icon: 'lucide:check',
+    icon: 'hugeicons:tick-02',
   },
   solution: {
     style: 'border-pink-300 dark:bg-pink-950/5',
     textColor: 'text-pink-500 dark:text-pink-200',
-    icon: 'lucide:check-circle-2',
+    icon: 'hugeicons:checkmark-circle-02',
   },
   summary: {
     style: 'border-emerald-600 dark:bg-emerald-950/10',
     textColor: 'text-emerald-700 dark:text-emerald-300',
-    icon: 'lucide:list',
+    icon: 'hugeicons:left-to-right-list-bullet',
   },
 } as const
 
@@ -170,7 +170,7 @@ const { title, variant = 'note', defaultOpen = true, ...rest } = Astro.props
       {title && <span class="font-normal opacity-70"> ({title})</span>}
     </span>
     <Icon
-      name="lucide:chevron-down"
+      name="hugeicons:arrow-down-01"
       class={cn(
         'ml-auto h-4 w-4 shrink-0 transition-transform duration-200',
         calloutConfig[variant].textColor,

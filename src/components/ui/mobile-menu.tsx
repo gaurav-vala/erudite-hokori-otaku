@@ -7,7 +7,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { NAV_LINKS } from '@/consts'
-import { Menu } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Menu01Icon } from '@hugeicons/core-free-icons'
 
 const MobileMenu = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -36,7 +37,7 @@ const MobileMenu = () => {
           className="md:hidden"
           title="Menu"
         >
-          <Menu className="h-5 w-5" />
+          <HugeiconsIcon icon={Menu01Icon} className="h-5 w-5" />
           <span className="sr-only">Toggle menu</span>
         </Button>
       </DropdownMenuTrigger>

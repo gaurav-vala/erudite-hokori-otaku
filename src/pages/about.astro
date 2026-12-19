@@ -1,40 +1,37 @@
 ---
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
-import Container from '@/components/Container.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 ---
 
 <Layout title="About" description={SITE.description}>
-  <Container class="flex flex-col gap-y-6">
-    <Breadcrumbs items={[{ label: 'About', icon: 'lucide:info' }]} />
+  <Breadcrumbs items={[{ label: 'About', icon: 'hugeicons:information-circle' }]} />
 
-    <section>
-      <div class="min-w-full">
-        <div class="prose prose-neutral dark:prose-invert mb-8 text-xl">
-          <h3 class="font-instument text-3xl">
-            🔥 Hi! I am handler of Hokori Otaku
-          </h3>
-          <p>
-            🔩I started my Instagram page to share the things I love, Like
-            Anime, Manga, Books, Movies and More!!
-          </p>
-          <p>
-            🧑‍💻By profession I am a Web Developer and for my Side project I
-            thought why not just extend my Hobby, and that's how this site came
-            to be! While I am also learning a New Tech-Stack with this project I
-            am also Sharing my Instagram Content Here!!
-          </p>
-          <p>
-            😉Hope you find something interesting somewhere here! I am always
-            finding ideas to improve this site and if you think i can add
-            something that can make the user experience more better than please
-            connect with me on my Instagram (@hokori.otaku) Instagram and I
-            would love to here from you!! Thank you for visiting my cornor of
-            the Internet!!!❤️
-          </p>
-        </div>
+  <section>
+    <div class="min-w-full">
+      <div class="prose prose-neutral dark:prose-invert mb-8 text-xl">
+        <h3 class="font-gambarino text-3xl">
+          🔥 Hi! I am handler of Hokori Otaku
+        </h3>
+        <p>
+          🔩I started my Instagram page to share the things I love, Like
+          Anime, Manga, Books, Movies and More!!
+        </p>
+        <p>
+          🧑‍💻By profession I am a Web Developer and for my Side project I
+          thought why not just extend my Hobby, and that's how this site came
+          to be! While I am also learning a New Tech-Stack with this project I
+          am also Sharing my Instagram Content Here!!
+        </p>
+        <p>
+          😉Hope you find something interesting somewhere here! I am always
+          finding ideas to improve this site and if you think i can add
+          something that can make the user experience more better than please
+          connect with me on my Instagram (@hokori.otaku) Instagram and I
+          would love to here from you!! Thank you for visiting my cornor of
+          the Internet!!!❤️
+        </p>
       </div>
-    </section>
-  </Container>
+    </div>
+  </section>
 </Layout>

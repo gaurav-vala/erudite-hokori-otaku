@@ -8,7 +8,6 @@ import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { Icon } from 'astro-icon/components'
 import { getCollection } from 'astro:content'
-import { ChevronRight } from 'lucide-react'
 
 const blog = (await getCollection('blog'))
   .filter((post: any) => !post.data.draft)
@@ -19,7 +18,7 @@ const allPosts = (await getCollection('blog'))
   .filter((post: any) => !post.data.draft)
   .sort((a: any, b: any) => b.data.date.valueOf() - a.data.date.valueOf())
 
-const tagCounts = blog.reduce((acc: any, post: any) => {
+const tagCounts = allPosts.reduce((acc: any, post: any) => {
   post.data.tags?.forEach((tag: any) => {
     acc.set(tag, (acc.get(tag) || 0) + 1)
   })
@@ -47,7 +46,7 @@ const animePosts = allPosts
   <section class="mb-4">
     <div>
       <h1
-        class="font-instrument text-5xl font-bold tracking-tighter text-red-500 italic"
+        class="font-gambarino text-5xl font-bold tracking-tighter text-red-500"
       >
         Hokori Otaku Collections
       </h1>
@@ -85,7 +84,7 @@ const animePosts = allPosts
     <div class="flex items-center justify-between border-b pb-2">
       <h2 class="text-2xl font-bold uppercase">Anime Posts</h2>
       <a class="flex items-center hover:underline" href="/tags/anime"
-        >See All <ChevronRight size={18} /></a
+        >See All <Icon name="hugeicons:arrow-right-01" class="size-4.5" /></a
       >
     </div>
     {
@@ -106,7 +105,7 @@ const animePosts = allPosts
     <div class="flex items-center justify-between border-b pb-2">
       <h2 class="text-2xl font-bold uppercase">Manga Posts</h2>
       <a class="flex items-center hover:underline" href="/tags/manga">
-        See All <ChevronRight size={18} />
+        See All <Icon name="hugeicons:arrow-right-01" class="size-4.5" />
       </a>
     </div>
     {
@@ -132,7 +131,7 @@ const animePosts = allPosts
             href={`/tags/${tag}`}
             class={badgeVariants({ variant: 'secondary' })}
           >
-            <Icon name="lucide:hash" class="size-3 -translate-x-0.5" />
+            <Icon name="hugeicons:hash" class="size-3 -translate-x-0.5" />
             {tag}
           </a>
         ))

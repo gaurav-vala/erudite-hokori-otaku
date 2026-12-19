@@ -1,5 +1,9 @@
 import { cn } from '@/lib/utils'
-import { ChevronRightIcon, DotsHorizontalIcon } from '@radix-ui/react-icons'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  ArrowRight01Icon,
+  MoreHorizontalCircle01Icon,
+} from '@hugeicons/core-free-icons'
 import { Slot } from '@radix-ui/react-slot'
 import * as React from 'react'
 
@@ -82,7 +86,7 @@ const BreadcrumbSeparator = ({
     className={cn('[&>svg]:size-3.5', className)}
     {...props}
   >
-    {children ?? <ChevronRightIcon />}
+    {children ?? <HugeiconsIcon icon={ArrowRight01Icon} />}
   </li>
 )
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'
@@ -97,7 +101,7 @@ const BreadcrumbEllipsis = ({
     className={cn('flex h-9 w-9 items-center justify-center', className)}
     {...props}
   >
-    <DotsHorizontalIcon className="size-4" />
+    <HugeiconsIcon icon={MoreHorizontalCircle01Icon} className="size-4" />
     <span className="sr-only">More</span>
   </span>
 )

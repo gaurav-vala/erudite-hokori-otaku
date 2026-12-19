@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils'
 import { type VariantProps, cva } from 'class-variance-authority'
-import { Hash } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { HashtagIcon } from '@hugeicons/core-free-icons'
 import * as React from 'react'
 
 const badgeVariants = cva(
@@ -32,7 +33,7 @@ export interface BadgeProps
 function Badge({ className, variant, showHash = true, ...props }: BadgeProps) {
   return (
     <div className={cn(badgeVariants({ variant }), className)} {...props}>
-      {showHash && <Hash className="size-3 -translate-x-0.5" />}
+      {showHash && <HugeiconsIcon icon={HashtagIcon} className="size-3 -translate-x-0.5" />}
       {props.children}
     </div>
   )

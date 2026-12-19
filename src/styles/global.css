@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap');
 
 @import 'tailwindcss';
 
@@ -9,7 +9,7 @@
   --font-mono:
     Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     'Liberation Mono', 'Courier New', monospace;
-  --font-instrument: 'Instrument Serif', serif;
+  --font-gambarino: 'Gambarino', serif;
   --font-noto: 'Noto Serif', serif;
 
   --color-background: var(--background);
@@ -96,7 +96,8 @@
 }
 
 html {
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-feature-settings:
+    'cv02', 'cv03', 'cv04', 'cv06', 'cv10', 'cv11', 'cv12', 'cv13', 'ss03';
   font-family: Inter, 'system-ui';
 }
 
@@ -106,7 +107,7 @@ body {
     position: fixed;
     width: 100%;
     height: 100%;
-    background-image: url(https://gauravvala.vercel.app/images/noise.51a05f55.png);
+    background-image: url('/noise.51a05f55.png');
     top: 0;
     left: 0;
     opacity: 0.4;

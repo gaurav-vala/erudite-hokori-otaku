@@ -30,7 +30,7 @@ function getHeadingMargin(depth: number): string {
   >
     <span>Table of Contents</span>
     <Icon
-      name="lucide:chevron-down"
+      name="hugeicons:arrow-down-01"
       class="size-5 shrink-0 transition-transform group-open:rotate-180"
     />
   </summary>
@@ -67,11 +67,18 @@ function getHeadingMargin(depth: number): string {
 </details>
 
 <script>
+  let tocObserver: IntersectionObserver | null = null
+
   function setupToc() {
+    if (tocObserver) {
+      tocObserver.disconnect()
+      tocObserver = null
+    }
+
     const header = document.querySelector('header')
     const headerHeight = header ? header.offsetHeight : 0
 
-    const observer = new IntersectionObserver(
+    tocObserver = new IntersectionObserver(
       (sections) => {
         sections.forEach((section) => {
           const heading = section.target.querySelector('h2, h3, h4, h5, h6')
@@ -94,10 +101,9 @@ function getHeadingMargin(depth: number): string {
 
     const sections = document.querySelectorAll('.prose section')
     sections.forEach((section) => {
-      observer.observe(section)
+      tocObserver?.observe(section)
     })
   }
 
   document.addEventListener('astro:page-load', setupToc)
-  document.addEventListener('astro:after-swap', setupToc)
 </script>

@@ -1,5 +1,10 @@
 import * as React from 'react'
-import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
+import { HugeiconsIcon } from '@hugeicons/react'
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  MoreHorizontalCircle01Icon,
+} from '@hugeicons/core-free-icons'
 
 import { cn } from '@/lib/utils'
 import { type ButtonProps, buttonVariants } from '@/components/ui/button'
@@ -74,7 +79,7 @@ const PaginationPrevious = ({
     isDisabled={isDisabled}
     {...props}
   >
-    <ChevronLeft className="h-4 w-4" />
+    <HugeiconsIcon icon={ArrowLeft01Icon} className="h-4 w-4" />
     <span>Previous</span>
   </PaginationLink>
 )
@@ -93,7 +98,7 @@ const PaginationNext = ({
     {...props}
   >
     <span>Next</span>
-    <ChevronRight className="h-4 w-4" />
+    <HugeiconsIcon icon={ArrowRight01Icon} className="h-4 w-4" />
   </PaginationLink>
 )
 PaginationNext.displayName = 'PaginationNext'
@@ -107,7 +112,7 @@ const PaginationEllipsis = ({
     className={cn('flex h-9 w-9 items-center justify-center', className)}
     {...props}
   >
-    <MoreHorizontal className="h-4 w-4" />
+    <HugeiconsIcon icon={MoreHorizontalCircle01Icon} className="h-4 w-4" />
     <span className="sr-only">More pages</span>
   </span>
 )
@@ -124,12 +129,31 @@ const PaginationComponent: React.FC<PaginationProps> = ({
   totalPages,
   baseUrl,
 }) => {
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1)
-
   const getPageUrl = (page: number) => {
     if (page === 1) return baseUrl
     return `${baseUrl}${page}`
   }
+
+  const getVisiblePages = (): (number | 'ellipsis-start' | 'ellipsis-end')[] => {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1)
+    }
+
+    const pages: (number | 'ellipsis-start' | 'ellipsis-end')[] = [1]
+    const start = Math.max(2, currentPage - 1)
+    const end = Math.min(totalPages - 1, currentPage + 1)
+
+    if (start > 2) pages.push('ellipsis-start')
+    for (let i = start; i <= end; i++) {
+      pages.push(i)
+    }
+    if (end < totalPages - 1) pages.push('ellipsis-end')
+    pages.push(totalPages)
+
+    return pages
+  }
+
+  const visiblePages = getVisiblePages()
 
   return (
     <Pagination>
@@ -141,21 +165,21 @@ const PaginationComponent: React.FC<PaginationProps> = ({
           />
         </PaginationItem>
 
-        {pages.map((page) => (
-          <PaginationItem key={page}>
-            <PaginationLink
-              href={getPageUrl(page)}
-              isActive={page === currentPage}
-            >
-              {page}
-            </PaginationLink>
-          </PaginationItem>
-        ))}
-
-        {totalPages > 5 && (
-          <PaginationItem>
-            <PaginationEllipsis />
-          </PaginationItem>
+        {visiblePages.map((item) =>
+          typeof item === 'number' ? (
+            <PaginationItem key={item}>
+              <PaginationLink
+                href={getPageUrl(item)}
+                isActive={item === currentPage}
+              >
+                {item}
+              </PaginationLink>
+            </PaginationItem>
+          ) : (
+            <PaginationItem key={item}>
+              <PaginationEllipsis />
+            </PaginationItem>
+          ),
         )}
 
         <PaginationItem>
