@@ -187,14 +187,14 @@ const homeJsonLd = JSON.stringify({
               >
                 <div class="flex flex-col gap-1.5">
                   <div class="text-muted-foreground flex items-center gap-2 text-xs">
-                    <span class="font-medium uppercase tracking-wider text-red-600 dark:text-red-400">
-                      {post.data.tags?.[0] ?? 'Article'}
+                    <span class="truncate font-medium uppercase tracking-wider text-red-600 dark:text-red-400">
+                      {post.data.tags?.find((t) => t.length <= 16) ?? post.data.tags?.[0] ?? 'Article'}
                     </span>
                     <span
-                      class="inline-block size-1 rounded-full bg-current opacity-50"
+                      class="inline-block size-1 shrink-0 rounded-full bg-current opacity-50"
                       aria-hidden="true"
                     />
-                    <span>{readingTime(post.body ?? '')}</span>
+                    <span class="shrink-0">{readingTime(post.body ?? '')}</span>
                   </div>
                   <h3 class="font-gambarino text-xl leading-snug font-semibold text-foreground group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">
                     {post.data.title}
@@ -384,9 +384,11 @@ const homeJsonLd = JSON.stringify({
           </Link>
         </div>
 
-        <ul class="not-prose grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <ul
+          class="not-prose flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-4"
+        >
           {INSTAGRAM_REELS.map((url, index) => (
-            <li>
+            <li class="w-[320px] shrink-0 snap-start sm:w-auto">
               <InstagramEmbed
                 url={url}
                 title={`Hokori Otaku Instagram reel ${index + 1}`}
