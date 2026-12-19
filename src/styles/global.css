@@ -1,6 +1,7 @@
 @import url('https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap');
 
 @import 'tailwindcss';
+@import './typography.css';
 
 @custom-variant dark (&:is(.dark *));
 
